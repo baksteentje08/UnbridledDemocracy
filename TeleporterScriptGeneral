@@ -1,0 +1,47 @@
+-- script.parent should be the teleport UI
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local closeRemote = game:GetService("ReplicatedStorage"):WaitForChild("CloseTeleporterGUI")
+
+local buttonFrame = script.Parent.FullScreen.TeleporterUI.ScrollingFrame
+
+-- ["ButtonName"] = "PartName" (fill in the part names yourself)
+local destinations = {
+	["CS_Button"]         = "TPCS",
+	["DCS_Button"]        = "TPDCS",
+	["HRD_Button"]        = "TPHRD",
+	["MainStreet_Button"] = "TPMainStreet",
+	["NatAssem_Button"]   = "TPNatAssem",
+	["NatCourt_Button"]   = "TPNatCourt",
+	["ParlDr_Button"]     = "TPParlDrive",
+	["Ralf_Button"]       = "TPRalf",
+}
+
+local function teleportTo(partName)
+	local part = workspace:FindFirstChild(partName, true)
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+
+	if part and root then
+		root.CFrame = part.CFrame + Vector3.new(0, 3, 0)
+	else
+		warn("Teleport failed, part not found: " .. partName)
+	end
+end
+
+for buttonName, partName in destinations do
+	local button = buttonFrame:WaitForChild(buttonName)
+	button.Activated:Connect(function()
+		teleportTo(partName)
+		closeRemote:FireServer()
+	end)
+end
+
+-- meow?
+
+
+
+
+
+
+
