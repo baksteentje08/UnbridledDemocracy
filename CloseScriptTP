@@ -1,0 +1,8 @@
+local button = script.Parent
+local closeRemote = game:GetService("ReplicatedStorage"):WaitForChild("CloseTeleporterGUI")
+
+button.MouseButton1Click:Connect(function()
+	closeRemote:FireServer()
+end)
+
+-- Closes the teleporter UI with the lil' red X button thingy in it
