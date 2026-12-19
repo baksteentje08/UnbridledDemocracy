@@ -6,3 +6,4 @@ button.MouseButton1Click:Connect(function()
 end)
 
 -- Closes the teleporter UI with the lil' red X button thingy in it
+-- Place under the closer button
