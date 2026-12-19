@@ -6,7 +6,7 @@ local closeRemote = game:GetService("ReplicatedStorage"):WaitForChild("CloseTele
 
 local buttonFrame = script.Parent.FullScreen.TeleporterUI.ScrollingFrame
 
--- ["ButtonName"] = "PartName" (fill in the part names yourself)
+-- ["ButtonName"] = "PartName"
 local destinations = {
 	["CS_Button"]         = "TPCS",
 	["DCS_Button"]        = "TPDCS",
