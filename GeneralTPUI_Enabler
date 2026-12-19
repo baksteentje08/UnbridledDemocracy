@@ -1,0 +1,27 @@
+-- this one enables the the gui, and also closes it (unlike the name suggests)
+
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local closeRemote = ReplicatedStorage:WaitForChild("CloseTeleporterGUI")
+
+local function getGui(player)
+	local playerGui = player:FindFirstChild("PlayerGui")
+	return playerGui and playerGui:FindFirstChild("TeleporterGUI")
+end
+
+ProximityPromptService.PromptTriggered:Connect(function(prompt, player)
+	if prompt.Name ~= "BusStopPrompt" then return end
+
+	local gui = getGui(player)
+	if gui then
+		gui.Enabled = true
+	end
+end)
+
+closeRemote.OnServerEvent:Connect(function(player)
+	local gui = getGui(player)
+	if gui then
+		gui.Enabled = false
+	end
+end)
