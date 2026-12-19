@@ -1,2 +1,3 @@
 -- location in explorer is specified in the files.
 -- add an event named "CloseTeleporterGUI" in ReplicatedStorage
+-- Use the scripts in main named "CloseScriptTP", "GeneralTPUI_Enabler", and "TeleporterScriptGeneral"
