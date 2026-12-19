@@ -1,0 +1,2 @@
+-- location in explorer is specified in the files.
+-- add an event named "CloseTeleporterGUI" in ReplicatedStorage
