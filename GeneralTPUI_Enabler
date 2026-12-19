@@ -1,4 +1,5 @@
 -- this one enables the the gui, and also closes it (unlike the name suggests)
+-- PLACE THIS ONE UNDER ServerScriptService!
 
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
